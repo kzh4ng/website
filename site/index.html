@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Kevin Zhang’s personal site and music.">
+    <title>Kevin Zhang</title>
+    <style>
+      body {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+        background: #fff;
+        color: #222;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      h1, h2, h3 {
+        line-height: 1.2;
+      }
+
+      h1 {
+        margin: 0 0 0.75rem;
+      }
+
+      nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      section {
+        margin-block-start: 2.5rem;
+      }
+
+      a {
+        color: #174a85;
+        text-underline-offset: 0.18em;
+      }
+
+      a:focus-visible, iframe:focus-visible, main:focus-visible {
+        outline: 3px solid #174a85;
+        outline-offset: 4px;
+      }
+
+      .skip-link {
+        position: absolute;
+        inset-block-start: 1rem;
+        padding: 0.5rem;
+        background: #fff;
+      }
+
+      .skip-link:not(:focus) {
+        clip-path: inset(50%);
+      }
+
+      iframe {
+        display: block;
+        width: 100%;
+        height: 300px;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+      <h1>Kevin Zhang</h1>
+      <nav aria-label="On this page">
+        <ul role="list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#music">Music</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="about">
+        <h2 id="about">About</h2>
+        <p>I’m Kevin Zhang. This is where I share my music and live recordings.</p>
+      </section>
+
+      <section aria-labelledby="music">
+        <h2 id="music">Music</h2>
+        <h3>9/18 – philophilm live at Pierogi Palace</h3>
+        <iframe
+          title="SoundCloud player for philophilm live at Pierogi Palace"
+          loading="lazy"
+          allow="encrypted-media"
+          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2403911406&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&amp;visual=true"
+        ></iframe>
+        <p>
+          <a href="https://soundcloud.com/randomwalking/9-18-live-at-pierogi-palace">
+            Listen to the Pierogi Palace recording on SoundCloud
+          </a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
