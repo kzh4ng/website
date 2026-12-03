@@ -1,0 +1,38 @@
+// Eleventy build config. Source lives in src/, output goes to _site/ (deployed by GitHub Pages).
+export default function (eleventyConfig) {
+  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
+
+  // Posts/events with `draft: true` are hidden from the build unless INCLUDE_DRAFTS=1
+  // (npm run start sets it, so you can preview drafts locally).
+  eleventyConfig.addPreprocessor("drafts", "*", (data) => {
+    if (data.draft && !process.env.INCLUDE_DRAFTS) return false;
+  });
+
+  // Dates are written as YYYY-MM-DD and shown without timezone shifts.
+  const fmt = (opts) => (d) =>
+    new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...opts }).format(new Date(d));
+  eleventyConfig.addFilter("prettyDate", fmt({ year: "numeric", month: "long", day: "numeric" }));
+  eleventyConfig.addFilter("longDate", fmt({ weekday: "long", year: "numeric", month: "long", day: "numeric" }));
+  eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
+
+  // "Today" in Pittsburgh, as YYYY-MM-DD, so events flip from upcoming to past at the right time.
+  const today = () =>
+    new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+  const day = (d) => new Date(d).toISOString().slice(0, 10);
+  eleventyConfig.addFilter("upcoming", (events) =>
+    events.filter((e) => day(e.data.date) >= today()).sort((a, b) => a.data.date - b.data.date));
+  eleventyConfig.addFilter("past", (events) =>
+    events.filter((e) => day(e.data.date) < today()).sort((a, b) => b.data.date - a.data.date));
+  eleventyConfig.addFilter("limit", (arr, n) => arr.slice(0, n));
+
+  eleventyConfig.addCollection("posts", (api) =>
+    api.getFilteredByGlob("src/posts/*.md").sort((a, b) => b.date - a.date));
+  eleventyConfig.addCollection("events", (api) => api.getFilteredByGlob("src/events/*.md"));
+
+  return {
+    dir: { input: "src", output: "_site", includes: "_includes" },
+    markdownTemplateEngine: "njk",
+    htmlTemplateEngine: "njk",
+  };
+}

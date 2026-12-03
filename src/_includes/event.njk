@@ -1,0 +1,17 @@
+---
+layout: base.njk
+---
+<p class="back"><a href="/events/">← All events</a></p>
+<article class="prose event">
+  {% if cover %}<img class="cover" src="{{ cover }}" alt="{{ coverAlt or '' }}">{% endif %}
+  <header>
+    <h1>{{ title }}</h1>
+  </header>
+  <dl class="event-facts">
+    <div><dt>When</dt><dd><time datetime="{{ date | isoDate }}">{{ date | longDate }}</time>{% if time %}, {{ time }}{% endif %}</dd></div>
+    {% if location %}<div><dt>Where</dt><dd>{% if mapUrl %}<a href="{{ mapUrl }}">{{ location }}</a>{% else %}{{ location }}{% endif %}</dd></div>{% endif %}
+    {% if host %}<div><dt>Host</dt><dd>{{ host }}</dd></div>{% endif %}
+  </dl>
+  {% if rsvp %}<p><a class="button" href="{{ rsvp.url }}">{{ rsvp.label or "RSVP" }}</a></p>{% endif %}
+  {{ content | safe }}
+</article>

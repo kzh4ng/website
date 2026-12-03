@@ -1,0 +1,13 @@
+{
+  "name": "kevin-zhang-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "eleventy",
+    "start": "INCLUDE_DRAFTS=1 eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

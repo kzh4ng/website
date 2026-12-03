@@ -1,0 +1,21 @@
+---
+layout: base.njk
+---
+<p class="back"><a href="/blog/">← All posts</a></p>
+<article class="prose">
+  <header>
+    <h1>{{ title }}</h1>
+    <p class="meta"><time datetime="{{ date | isoDate }}">{{ date | prettyDate }}</time></p>
+  </header>
+  {{ content | safe }}
+</article>
+<nav class="pager" aria-label="More posts">
+  {% for p in collections.posts %}
+    {% if p.url == page.url %}
+      {% set older = collections.posts[loop.index] %}
+      {% set newer = collections.posts[loop.index0 - 1] if loop.index0 > 0 else null %}
+      {% if older %}<a href="{{ older.url }}">← {{ older.data.title }}</a>{% endif %}
+      {% if newer %}<a class="next" href="{{ newer.url }}">{{ newer.data.title }} →</a>{% endif %}
+    {% endif %}
+  {% endfor %}
+</nav>

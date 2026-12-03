@@ -1,0 +1,21 @@
+---
+layout: base.njk
+title: Events
+permalink: /events/
+---
+<h1>Events</h1>
+<h2>Upcoming</h2>
+{% set up = collections.events | upcoming %}
+{% if up.length %}{% include "event-list.njk" %}{% else %}<p class="empty">Nothing scheduled right now.</p>{% endif %}
+{% set old = collections.events | past %}
+{% if old.length %}
+<h2>Past</h2>
+<ul class="items" role="list">
+  {% for e in old %}
+  <li>
+    <a class="item-title" href="{{ e.url }}">{{ e.data.title }}</a>
+    <time datetime="{{ e.data.date | isoDate }}">{{ e.data.date | prettyDate }}</time>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}

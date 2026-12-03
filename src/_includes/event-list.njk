@@ -1,0 +1,9 @@
+<ul class="items" role="list">
+  {% for e in up %}
+  <li>
+    <a class="item-title" href="{{ e.url }}">{{ e.data.title }}</a>
+    <time datetime="{{ e.data.date | isoDate }}">{{ e.data.date | prettyDate }}{% if e.data.time %} · {{ e.data.time }}{% endif %}</time>
+    {% if e.data.location %}<span class="where">{{ e.data.location }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
