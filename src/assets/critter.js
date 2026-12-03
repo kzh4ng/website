@@ -22,6 +22,24 @@
   }
   for (const [x, z] of [[-3, -3], [-3, 3], [4, -3], [4, 3]]) { add(x, -1, z, "body"); add(x, -2, z, "belly"); }
 
+
+  // 5x7 pixel font for the name tag
+  const GLYPH = {
+    W: ["10001","10001","10001","10101","10101","11011","10001"],
+    O: ["01110","10001","10001","10001","10001","10001","01110"],
+    P: ["11110","10001","10001","11110","10000","10000","10000"],
+    Y: ["10001","10001","01010","00100","00100","00100","00100"],
+  };
+  const NAME = "WOOPY", PX = 3;
+  function drawName(t, hue) {
+    const w = NAME.length * 6 * PX - PX, x0 = Math.round((W - w) / 2);
+    const y0 = 98 + Math.round(Math.sin(t * 3) * 4); // hover up and down
+    ctx.fillStyle = `hsl(${(hue + 180) % 360} 70% 38%)`;
+    [...NAME].forEach((ch, i) => GLYPH[ch].forEach((row, r) => [...row].forEach((bit, c) => {
+      if (bit === "1") ctx.fillRect(x0 + (i * 6 + c) * PX, y0 + r * PX, PX, PX);
+    })));
+  }
+
   const base = { body: [345, 85, 72], belly: [20, 90, 88], fin: [300, 80, 62], gill: [310, 90, 55], eye: [250, 30, 10], blush: [350, 90, 70] };
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let last = 0, t = 0;
@@ -43,6 +61,7 @@
       ctx.fillStyle = `hsl(${(h + (c === "eye" ? 0 : hue)) % 360} ${s}% ${Math.min(90, l * 0.72 * shade)}%)`;
       ctx.fillRect(Math.round(W / 2 + x * S * 1.5 - S), Math.round(W / 2 + 4 - y * S * 1.5 + bob), S * 1.5 + 1, S * 1.5 + 1);
     }
+    drawName(t, hue);
   }
 
   function loop(ts) {
