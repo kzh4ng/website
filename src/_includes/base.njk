@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="/assets/style.css">
   </head>
   <body>
+    <canvas id="critter" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="site-title" href="/">Kevin Zhang</a>
@@ -26,6 +27,7 @@
     <main id="main" tabindex="-1">
       {{ content | safe }}
     </main>
+    <script src="/assets/critter.js" defer></script>
     <script data-goatcounter="https://kzh4ng.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
   </body>
