@@ -10,7 +10,7 @@ coverAlt: Portrait of Kevin Zhang
 rsvp:
   label: RSVP by email
   url: mailto:you@example.com?subject=RSVP
-draft: true
+draft: false
 ---
 This is a **sample event**, hidden from the live site by `draft: true`.
 
