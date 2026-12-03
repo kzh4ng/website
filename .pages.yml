@@ -1,0 +1,77 @@
+# Pages CMS config (https://pagescms.org). Edit posts and events at app.pagescms.org.
+media:
+  input: src/assets/img
+  output: /assets/img
+  rename: safe
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/posts
+    filename: '{primary}.md'
+    exclude: [posts.json]
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: summary
+        label: Summary (shown in lists)
+        type: text
+      - name: draft
+        label: Draft (hidden from the live site)
+        type: boolean
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: events
+    label: Events
+    type: collection
+    path: src/events
+    filename: '{primary}.md'
+    exclude: [events.json]
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: time
+        label: Time (e.g. 7:00 PM)
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: mapUrl
+        label: Map link (optional)
+        type: string
+      - name: host
+        label: Host
+        type: string
+      - name: cover
+        label: Cover photo
+        type: image
+      - name: coverAlt
+        label: Cover photo description (for screen readers)
+        type: string
+      - name: rsvp
+        label: RSVP button
+        type: object
+        fields:
+          - name: label
+            label: Button text
+            type: string
+          - name: url
+            label: Link (mailto:, form, or Partiful URL)
+            type: string
+      - name: draft
+        label: Draft (hidden from the live site)
+        type: boolean
+      - name: body
+        label: Details
+        type: rich-text
