@@ -12,6 +12,5 @@ layout: base.njk
     {% if location %}<div><dt>Where</dt><dd>{% if mapUrl %}<a href="{{ mapUrl }}">{{ location }}</a>{% else %}{{ location }}{% endif %}</dd></div>{% endif %}
     {% if host %}<div><dt>Host</dt><dd>{{ host }}</dd></div>{% endif %}
   </dl>
-  {% if rsvp %}<p><a class="button" href="{{ rsvp.url }}">{{ rsvp.label or "RSVP" }}</a></p>{% endif %}
   {{ content | safe }}
 </article>

@@ -59,16 +59,6 @@ content:
       - name: coverAlt
         label: Cover photo description (for screen readers)
         type: string
-      - name: rsvp
-        label: RSVP button
-        type: object
-        fields:
-          - name: label
-            label: Button text
-            type: string
-          - name: url
-            label: Link (mailto:, form, or Partiful URL)
-            type: string
       - name: draft
         label: Draft (hidden from the live site)
         type: boolean
