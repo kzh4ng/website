@@ -9,7 +9,7 @@ layout: base.njk
   </header>
   {% if cover %}<img class="cover track-cover" src="{{ cover }}" alt="{{ coverAlt or '' }}">{% endif %}
   {% if audio %}
-  <audio controls preload="none" src="{{ audio }}">
+  <audio class="fade-player" controls preload="none" src="{{ audio }}">
     Your browser doesn't support audio playback. <a href="{{ audio }}">Download the track</a>.
   </audio>
   {% endif %}

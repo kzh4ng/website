@@ -61,3 +61,11 @@ audio { display:block; width:100%; margin:.75rem 0; }
 .tracks .thumb { width:clamp(72px,20vw,120px); height:auto; aspect-ratio:1; flex:none; object-fit:cover; border-radius:.25rem; }
 .track-cover { max-width:min(100%,25rem); }
 .tracks .text p:not(.meta) + p { margin-top:.8rem; }
+
+.player { display:flex; align-items:center; gap:.75rem; margin:.75rem 0; }
+.player .play { flex:none; width:2.75rem; height:2.75rem; border:0; border-radius:50%; background:var(--fg); color:var(--bg); cursor:pointer; display:grid; place-items:center; }
+.player .play svg { width:1.4rem; height:1.4rem; fill:currentColor; }
+.player .play[data-state="playing"] .i-play, .player .play[data-state="paused"] .i-pause { display:none; }
+.player .play:focus-visible, .player .seek:focus-visible { outline:3px solid var(--link); outline-offset:3px; }
+.player .seek { flex:1; min-width:0; accent-color:var(--link); }
+.player .time { flex:none; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.9rem; }
