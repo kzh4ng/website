@@ -1,1 +1,14 @@
-{ "items": [] }
+{
+  "items": [
+    {
+      "image": "/assets/img/window-reflection.jpg",
+      "alt": "Bare winter trees seen through a window at dusk, with a bright sunlit glare and pale reflections layered over the glass",
+      "caption": ""
+    },
+    {
+      "image": "/assets/img/foggy-window.jpg",
+      "alt": "Bare trees against a pale sky through a fogged window, with condensation streaks and a warm glow near the horizon",
+      "caption": ""
+    }
+  ]
+}
