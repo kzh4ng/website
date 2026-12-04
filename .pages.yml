@@ -1,8 +1,17 @@
 # Pages CMS config (https://pagescms.org). Edit posts and events at app.pagescms.org.
 media:
-  input: src/assets/img
-  output: /assets/img
-  rename: safe
+  - name: images
+    label: Images
+    input: src/assets/img
+    output: /assets/img
+    categories: [image]
+    rename: safe
+  - name: audio
+    label: Audio
+    input: src/assets/audio
+    output: /assets/audio
+    categories: [audio]
+    rename: safe
 
 content:
   - name: posts
@@ -86,3 +95,39 @@ content:
           - name: caption
             label: Caption (optional)
             type: string
+
+  - name: tracks
+    label: Music
+    type: collection
+    path: src/tracks
+    filename: '{primary}.md'
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: length
+        label: Length (e.g. 8:26)
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: cover
+        label: Small picture (optional)
+        type: image
+      - name: coverAlt
+        label: Picture description (for screen readers)
+        type: string
+      - name: audio
+        label: Audio file
+        type: file
+        options:
+          media: audio
+      - name: soundcloudUrl
+        label: SoundCloud link (optional, instead of an audio file)
+        type: string
+      - name: body
+        label: More text (optional)
+        type: rich-text

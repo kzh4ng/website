@@ -4,23 +4,19 @@ title: Music
 permalink: /music/
 ---
 <h1>Music</h1>
-<section class="track">
-  <h2>Feedback</h2>
-  <p class="meta"><time datetime="2026-12-04">December 4, 2026</time></p>
-  <audio controls preload="none" src="/assets/audio/feedback.mp3">
-    Your browser doesn't support audio playback. <a href="/assets/audio/feedback.mp3">Download the track</a>.
-  </audio>
-  <p>Drone / noise track made with super cardioid microphone feedback and heavy saturation and reverb effects. Three sends with different effect combinations: one to produce high-frequency overtone feedback, one to make crunchy low textures, and another low texture with more even dynamics.</p>
-</section>
-<section class="track">
-<h2>Pierogi Palace, live</h2>
-<p>philophilm live at Pierogi Palace.</p>
-<iframe
-  class="embed"
-  title="SoundCloud player for philophilm live at Pierogi Palace"
-  loading="lazy"
-  allow="encrypted-media"
-  src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2403911406&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=true&amp;visual=true"
-></iframe>
-<p><a href="https://soundcloud.com/randomwalking/9-18-live-at-pierogi-palace">Listen on SoundCloud</a></p>
-</section>
+{% if collections.tracks.length %}
+<ul class="tracks" role="list">
+  {% for t in collections.tracks %}
+  <li>
+    <img class="thumb" src="{{ t.data.cover or '/assets/img/track-default.svg' }}" alt="{{ t.data.coverAlt or '' }}" width="96" height="96" loading="lazy" decoding="async">
+    <div>
+      <a class="item-title" href="{{ t.url }}">{{ t.data.title }}</a>
+      <p class="meta"><time datetime="{{ t.date | isoDate }}">{{ t.date | prettyDate }}</time>{% if t.data.length %} · {{ t.data.length }}{% endif %}</p>
+      {% if t.data.description %}<p>{{ t.data.description }}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No music yet.</p>
+{% endif %}

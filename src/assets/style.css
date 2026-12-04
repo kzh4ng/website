@@ -50,3 +50,10 @@ audio { display:block; width:100%; margin:.75rem 0; }
 
 .track + .track { margin-top:2rem; padding-top:.5rem; border-top:1px solid var(--line); }
 .track h2 { margin-top:1rem; }
+.tracks { list-style:none; margin:1rem 0; padding:0; }
+.tracks li { display:flex; gap:1rem; padding:1rem 0; border-top:1px solid var(--line); }
+.tracks li:first-child { border-top:0; }
+.tracks .thumb { width:96px; height:96px; flex:none; object-fit:cover; border-radius:.25rem; image-rendering:auto; }
+.tracks .item-title { font-size:1.15rem; font-weight:600; }
+.tracks p { margin:.25rem 0 0; }
+.tracks .meta { margin:.15rem 0 .35rem; }

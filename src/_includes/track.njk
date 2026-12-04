@@ -1,0 +1,23 @@
+---
+layout: base.njk
+---
+<p class="back"><a href="/music/">← All music</a></p>
+<article class="prose">
+  <header>
+    <h1>{{ title }}</h1>
+    <p class="meta"><time datetime="{{ date | isoDate }}">{{ date | prettyDate }}</time>{% if length %} · {{ length }}{% endif %}</p>
+  </header>
+  {% if cover %}<img class="cover" src="{{ cover }}" alt="{{ coverAlt or '' }}">{% endif %}
+  {% if audio %}
+  <audio controls preload="none" src="{{ audio }}">
+    Your browser doesn't support audio playback. <a href="{{ audio }}">Download the track</a>.
+  </audio>
+  {% endif %}
+  {% if soundcloudUrl %}
+  <iframe class="embed" title="SoundCloud player for {{ title }}" loading="lazy" allow="encrypted-media"
+    src="https://w.soundcloud.com/player/?url={{ soundcloudUrl | urlencode }}&amp;color=%23ff5500&amp;auto_play=false&amp;show_comments=true&amp;visual=true"></iframe>
+  <p><a href="{{ soundcloudUrl }}">Listen on SoundCloud</a></p>
+  {% endif %}
+  {% if description %}<p>{{ description }}</p>{% endif %}
+  {{ content | safe }}
+</article>

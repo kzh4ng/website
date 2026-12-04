@@ -28,6 +28,8 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addCollection("posts", (api) =>
     api.getFilteredByGlob("src/posts/*.md").sort((a, b) => b.date - a.date));
+  eleventyConfig.addCollection("tracks", (api) =>
+    api.getFilteredByGlob("src/tracks/*.md").sort((a, b) => b.date - a.date));
   eleventyConfig.addCollection("events", (api) => api.getFilteredByGlob("src/events/*.md"));
 
   return {
