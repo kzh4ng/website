@@ -65,3 +65,24 @@ content:
       - name: body
         label: Details
         type: rich-text
+
+  - name: photos
+    label: Photos
+    type: file
+    path: src/_data/photos.json
+    format: json
+    fields:
+      - name: items
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+          - name: alt
+            label: Description (for screen readers)
+            type: string
+          - name: caption
+            label: Caption (optional)
+            type: string

@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: Contact
+permalink: /contact/
+---
+<h1>Contact</h1>
+<ul class="items contact" role="list">
+  <li>
+    <span class="item-title">Email</span>
+    <span id="email" data-u="me" data-d="kevin-sang.com">
+      <noscript>me [at] kevin-sang [dot] com</noscript>
+    </span>
+  </li>
+  <li>
+    <span class="item-title">Instagram</span>
+    <a href="https://www.instagram.com/kzh4ng/" rel="me noopener">@kzh4ng</a>
+  </li>
+  <li>
+    <span class="item-title">YouTube</span>
+    <a href="https://www.youtube.com/@Kevin" rel="me noopener">@Kevin</a>
+  </li>
+</ul>
+<script>
+  // Build the email link at load time so the address isn't sitting in the page source for simple scrapers.
+  (function () {
+    var el = document.getElementById("email");
+    var addr = el.dataset.u + "@" + el.dataset.d;
+    var a = document.createElement("a");
+    a.href = "mailto:" + addr;
+    a.textContent = addr;
+    el.appendChild(a);
+  })();
+</script>

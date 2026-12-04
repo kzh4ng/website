@@ -40,3 +40,8 @@ iframe.embed { height:300px; }
 #critter { position:fixed; right:1rem; bottom:1rem; width:min(45vw,320px); height:auto; aspect-ratio:1;
   image-rendering:pixelated; opacity:.6; pointer-events:none; z-index:-1; }
 @media (prefers-reduced-motion: reduce) { #critter { opacity:.2; } }
+
+.gallery { list-style:none; margin:1rem 0; padding:0; display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr)); }
+.gallery img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:.25rem; }
+.gallery .caption { margin:.25rem 0 0; font-size:.9rem; color:var(--muted); }
+.contact .item-title { min-width:6rem; }
