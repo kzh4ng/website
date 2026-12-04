@@ -25,6 +25,12 @@ export default function (eleventyConfig) {
     events.filter((e) => day(e.data.date) < today()).sort((a, b) => b.data.date - a.data.date));
   // Split text on blank lines so descriptions can have multiple paragraphs.
   eleventyConfig.addFilter("paragraphs", (t) => String(t || "").split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean));
+  // First sentence of a text (used for short previews in lists).
+  eleventyConfig.addFilter("firstSentence", (t) => {
+    const text = String(t || "").trim().replace(/\s+/g, " ");
+    const m = text.match(/^.*?[.!?](?=\s|$)/);
+    return m ? m[0] : text;
+  });
   eleventyConfig.addFilter("limit", (arr, n) => arr.slice(0, n));
 
   eleventyConfig.addCollection("posts", (api) =>
