@@ -7,7 +7,7 @@ layout: base.njk
     <h1>{{ title }}</h1>
     <p class="meta"><time datetime="{{ date | isoDate }}">{{ date | prettyDate }}</time>{% if length %} · {{ length }}{% endif %}</p>
   </header>
-  {% if cover %}<img class="cover" src="{{ cover }}" alt="{{ coverAlt or '' }}">{% endif %}
+  {% if cover %}<img class="cover track-cover" src="{{ cover }}" alt="{{ coverAlt or '' }}">{% endif %}
   {% if audio %}
   <audio controls preload="none" src="{{ audio }}">
     Your browser doesn't support audio playback. <a href="{{ audio }}">Download the track</a>.
