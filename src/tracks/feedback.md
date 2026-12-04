@@ -1,7 +1,7 @@
 ---
 title: Feedback
 date: 2026-12-04
-length: "8:26"
+length: "8m26s"
 description: |-
   Drone / noise track made with super cardioid microphone feedback and heavy saturation and reverb effects. Three sends with different effect combinations: one to produce high-frequency overtone feedback, one to make crunchy low textures, and another low drone with even dynamics.
 audio: /assets/audio/feedback.mp3

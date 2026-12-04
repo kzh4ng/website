@@ -109,7 +109,7 @@ content:
         label: Date
         type: date
       - name: length
-        label: Length (e.g. 8:26)
+        label: Length (e.g. 8m26s)
         type: string
       - name: description
         label: Description
