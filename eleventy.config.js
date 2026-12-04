@@ -9,11 +9,10 @@ export default function (eleventyConfig) {
     if (data.draft && !process.env.INCLUDE_DRAFTS) return false;
   });
 
-  // Dates are written as YYYY-MM-DD and shown without timezone shifts.
-  const fmt = (opts) => (d) =>
-    new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...opts }).format(new Date(d));
-  eleventyConfig.addFilter("prettyDate", fmt({ year: "numeric", month: "long", day: "numeric" }));
-  eleventyConfig.addFilter("longDate", fmt({ weekday: "long", year: "numeric", month: "long", day: "numeric" }));
+  // Dates are written as YYYY-MM-DD in content and shown the same way everywhere (no timezone shifts).
+  const iso = (d) => new Date(d).toISOString().slice(0, 10);
+  eleventyConfig.addFilter("prettyDate", iso);
+  eleventyConfig.addFilter("longDate", iso);
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
 
   // "Today" in Pittsburgh, as YYYY-MM-DD, so events flip from upcoming to past at the right time.
