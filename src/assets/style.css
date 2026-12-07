@@ -69,3 +69,4 @@ audio { display:block; width:100%; margin:.75rem 0; }
 .player .play:focus-visible, .player .seek:focus-visible { outline:3px solid var(--link); outline-offset:3px; }
 .player .seek { flex:1; min-width:0; accent-color:var(--link); }
 .player .time { flex:none; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.9rem; }
+.event .cover { max-width:min(100%,25rem); }
