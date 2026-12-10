@@ -70,3 +70,4 @@ audio { display:block; width:100%; margin:.75rem 0; }
 .player .seek { flex:1; min-width:0; accent-color:var(--link); }
 .player .time { flex:none; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.9rem; }
 .event .cover { max-width:min(100%,25rem); }
+.cover-link { display:block; max-width:min(100%,25rem); }

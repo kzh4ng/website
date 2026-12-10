@@ -3,7 +3,7 @@ layout: base.njk
 ---
 <p class="back"><a href="/events/">← All events</a></p>
 <article class="prose event">
-  {% if cover %}<img class="cover" src="{{ cover }}" alt="{{ coverAlt or '' }}">{% endif %}
+  {% if cover %}<a class="cover-link" href="{{ cover }}"><img class="cover" src="{{ cover }}" alt="{{ coverAlt or '' }}"></a>{% endif %}
   <header>
     <h1>{{ title }}</h1>
   </header>
