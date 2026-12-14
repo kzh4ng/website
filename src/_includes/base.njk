@@ -11,7 +11,8 @@
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="stylesheet" href="/assets/style.css">
   </head>
-  <body>
+  <body{% if pond %} class="pond"{% endif %}>
+    {% if pond %}<canvas id="pond" aria-hidden="true"></canvas>{% endif %}
     <canvas id="critter" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
@@ -29,6 +30,7 @@
     <main id="main" tabindex="-1">
       {{ content | safe }}
     </main>
+    {% if pond %}<script src="/assets/pond.js" defer></script>{% endif %}
     <script src="/assets/critter.js" defer></script>
     <script src="/assets/player.js" defer></script>
     <script data-goatcounter="https://kzh4ng.goatcounter.com/count"

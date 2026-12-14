@@ -74,3 +74,11 @@ audio { display:block; width:100%; margin:.75rem 0; }
 .event-audio { margin:0 0 1.25rem; }
 .event-audio figcaption { color:var(--muted); font-size:.9rem; margin-bottom:.25rem; }
 .event-audio audio { width:100%; }
+
+/* Moonlit pond theme (opt in with `pond: true` in a page's front matter) */
+html:has(body.pond) { background:#020805; }
+body.pond { --fg:#dcefe6; --muted:#9bb8ab; --bg:#04100b; --link:#9ee6c8; --line:rgba(180,230,210,.2);
+  background:transparent; }
+body.pond main, body.pond .site-header { text-shadow:0 1px 10px rgba(0,8,4,.75); }
+#pond { position:fixed; inset:0; width:100%; height:100%; z-index:-1; background:#03100b; }
+body.pond .cover { box-shadow:0 0 0 1px rgba(180,230,210,.15), 0 8px 30px rgba(0,0,0,.45); }
