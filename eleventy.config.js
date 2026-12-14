@@ -11,6 +11,7 @@ export default function (eleventyConfig) {
 
   // Dates are written as YYYY-MM-DD in content and shown the same way everywhere (no timezone shifts).
   const iso = (d) => new Date(d).toISOString().slice(0, 10);
+  eleventyConfig.addFilter("weekday", (d) => new Date(d).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }));
   eleventyConfig.addFilter("prettyDate", iso);
   eleventyConfig.addFilter("longDate", iso);
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
