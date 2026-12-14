@@ -1,6 +1,7 @@
 ---
 title: Ambient sleepover
 pond: true
+location: My house
 date: 2026-12-18
 time: 7:30 PM until Sat 2026-12-19, 12:00 PM
 audio: /assets/audio/tim-hecker-im-transmitting-tonight.mp3
