@@ -1,4 +1,4 @@
-// Moonlit pond background: iridescent amoebas drifting over dark green water.
+// Moonlit pond background: ripples from raindrops, a glittering moon reflection, and oil-slick amoebas.
 // One fragment shader on a tiny canvas (stretched by CSS), ~24fps, paused when the tab is hidden.
 (() => {
   const cv = document.getElementById("pond");
@@ -8,44 +8,75 @@
 
   const VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
   const FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
-uniform vec2 r; uniform float t;
+#endif
+uniform vec2 r; uniform float t; uniform vec3 uD[8]; // drops: x, y, age in seconds (<0 = unused)
 float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
-float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
-  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
-float fbm(vec2 p){ float v=0.,a=.5; for(int i=0;i<4;i++){ v+=a*n(p); p=p*2.03+vec2(1.7,9.2); a*=.5; } return v; }
-float field(vec2 p){
-  vec2 q=vec2(fbm(p+vec2(0.,t*.045)), fbm(p+vec2(5.2,1.3)-vec2(t*.035,0.)));
-  return fbm(p*.9+2.2*q+vec2(t*.02,-t*.03));
+
+// Water surface: ring-wave packets spreading from raindrops (front moves at c, packet widens, amplitude decays
+// with distance and age), plus a few faint long waves so the pond never goes perfectly flat.
+float height(vec2 p){
+  float s=0.;
+  for(int i=0;i<8;i++){
+    vec3 d=uD[i];
+    if(d.z<0.) continue;
+    float rr=length(p-d.xy), R=.2*d.z, w=.05+.012*d.z, e=(rr-R)/w;
+    s+=.0026*exp(-d.z*.4)/(1.+rr*5.)*exp(-e*e)*sin(125.*(rr-R));
+  }
+  s+=.00025*(sin(dot(p,vec2(41.,23.))+t*.7)+sin(dot(p,vec2(-27.,37.))+t*.55)+sin(dot(p,vec2(11.,-53.))+t*.9));
+  return s;
 }
+
 void main(){
   vec2 uv=gl_FragCoord.xy/r; float asp=r.x/r.y;
-  vec2 p=vec2(uv.x*asp,uv.y)*3.3;
+  vec2 p=vec2(uv.x*asp,uv.y);
 
-  // still water: black-green, a little lighter toward the far shore
-  vec3 col=mix(vec3(.004,.02,.014),vec3(.015,.06,.045),uv.y);
-  // moon glow + a shimmering reflection streak beneath it
-  vec2 m=vec2(.72,.9);
-  float ripple=sin(uv.y*140.+t*.9+n(vec2(uv.y*30.,t*.3))*6.)*.5+.5;
-  float streak=exp(-pow((uv.x-m.x)*asp*5.5,2.))*smoothstep(.1,.9,uv.y)*(.35+.65*ripple);
-  col+=vec3(.55,.8,.7)*(exp(-length((uv-m)*vec2(asp,1.))*3.2)*.10+streak*.06);
+  // surface normal from the height field
+  float e=.004, h0=height(p);
+  vec2 sl=vec2(height(p+vec2(e,0.))-h0, height(p+vec2(0.,e))-h0)/e;
+  vec3 n=normalize(vec3(-sl*1.25,1.));
 
-  // amoebas
-  float e=.012;
-  float f=field(p), fx=field(p+vec2(e,0.)), fy=field(p+vec2(0.,e));
-  vec3 nrm=normalize(vec3(-(fx-f)/e*.05,-(fy-f)/e*.05,1.));
-  float body=smoothstep(.46,.62,f);                   // soft-edged cell bodies
-  float memb=exp(-pow((f-.5)*14.,2.));                 // glossy membrane rim
-  float film=f*2.6+t*.04+nrm.x*1.5+nrm.y*1.1;         // thin-film phase
-  vec3 irid=.5+.5*cos(6.2832*(vec3(.05,.3,.6)+film*.7));
-  irid=mix(irid,vec3(.35,.95,.78),.4);                 // keep it pond-tinted
-  vec3 L=normalize(vec3(.45,.7,.55));
-  float spec=pow(max(dot(nrm,normalize(L+vec3(0.,0.,1.))),0.),55.);
-  col+=irid*(body*.10+memb*.34);
-  col+=mix(irid,vec3(1.),.55)*spec*(body*.7+memb*.9);
+  // looking across the pond: view ray varies over the screen; the moon sits at a fixed spot in the sky
+  vec3 D=normalize(vec3((uv.x-.5)*.8,.25+.5*uv.y,-.7));
+  vec3 M=normalize(vec3(-.176,.525,.7));          // reflects to roughly (.28,.55) on a flat pond
+  vec3 rf=reflect(D,n);
+  float s=max(dot(rf,M),0.);
+  float glint=pow(s,1400.)*1.4+pow(s,70.)*.05;     // sharp glitter + soft halo
 
-  col*=1.-.55*dot(uv-.5,uv-.5)*1.6;                    // vignette
-  col+=(h(gl_FragCoord.xy+t)-.5)/255.;                 // dither
+  // dim sky reflected in the water, with a few stars that shimmer as ripples pass
+  vec3 sky=mix(vec3(.008,.025,.02),vec3(.03,.085,.065),smoothstep(.1,.9,rf.y));
+  vec2 sc=rf.xy/max(rf.z,.2)*38.; vec2 ci=floor(sc);
+  float star=step(.985,h(ci))*smoothstep(.45,0.,length(fract(sc)-.5));
+  vec3 col=vec3(.003,.014,.01)+sky*.35+vec3(.8,.95,.9)*star*.35;
+  col+=vec3(.75,.95,.85)*glint;
+  col+=vec3(.05,.13,.1)*clamp(dot(n.xy,vec2(.55,.85))*5.,-1.,1.);   // ripples catching the light
+
+  // oil-slick amoebas: merging metaballs floating on the surface, distorted by the ripples
+  vec2 q=p+n.xy*.035; float F=0.;
+  for(int i=0;i<5;i++){
+    float fi=float(i);
+    vec2 c=vec2(asp*(.5+.4*sin(t*.045*(1.+fi*.31)+fi*2.1)), .5+.4*sin(t*.038*(1.+fi*.23)+fi*3.7+1.));
+    vec2 dv=q-c; float a=atan(dv.y,dv.x);
+    float re=(.12+.03*fi)*(1.+.16*sin(2.*a+t*.35+fi*1.7)+.1*sin(3.*a-t*.5+fi*2.3));
+    F+=re*re/max(dot(dv,dv),1e-4);
+  }
+  float mask=smoothstep(.97,1.03,F);
+  float tf=1.-1./max(F,1.);                        // film thickness: thin at the rim, thick inside
+  float ph=tf*2.6+n.x*.5+n.y*.4+t*.02;
+  vec3 irid=.5+.5*cos(6.2832*(vec3(0.,.33,.67)+ph));
+  irid=mix(irid,vec3(.4,.9,.75),.45);
+  float rim=exp(-pow((F-1.)*5.,2.));
+  vec3 nf=normalize(vec3(n.xy*1.9,1.));
+  float fs=pow(max(dot(reflect(D,nf),M),0.),600.)*2.2;
+  col=mix(col,irid*.5,mask*(.22+.25*tf));
+  col+=irid*rim*.28;
+  col+=mix(irid,vec3(1.),.5)*fs*mask;
+
+  col*=1.-.5*dot(uv-.5,uv-.5)*1.6;                 // vignette
+  col+=(h(gl_FragCoord.xy+t)-.5)/255.;             // dither
   gl_FragColor=vec4(col,1.);
 }`;
 
@@ -62,7 +93,7 @@ void main(){
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, "a");
   gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t");
+  const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uD = gl.getUniformLocation(pr, "uD");
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const size = () => { // ~1/3 resolution, capped, so phones stay cool
@@ -70,9 +101,26 @@ void main(){
     cv.width = Math.max(64, Math.round(innerWidth / k)); cv.height = Math.max(64, Math.round(innerHeight / k));
     gl.viewport(0, 0, cv.width, cv.height);
   };
-  const draw = (ms) => { gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, ms / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  // raindrops: each spawns a ring wave; 8 slots reused round-robin
+  const drops = Array.from({ length: 8 }, () => ({ x: 0, y: 0, t0: -1e9 }));
+  let slot = 0, nextDrop = 0;
+  const spawn = (sec, age) => {
+    const d = drops[slot++ % 8];
+    d.x = Math.random() * (cv.width / cv.height); d.y = 0.1 + Math.random() * 0.8; d.t0 = sec - (age || 0);
+  };
+  const buf = new Float32Array(24);
+  const draw = (ms) => {
+    const sec = ms / 1000;
+    if (!reduce && sec >= nextDrop) { spawn(sec); nextDrop = sec + 1.4 + Math.random() * 3; }
+    for (let i = 0; i < 8; i++) {
+      const age = sec - drops[i].t0;
+      buf[i * 3] = drops[i].x; buf[i * 3 + 1] = drops[i].y; buf[i * 3 + 2] = age > 10 ? -1 : age;
+    }
+    gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, sec); gl.uniform3fv(uD, buf);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
 
-  let raf = 0, last = 0, t0 = performance.now() - 20000;
+  let raf = 0, last = 0, t0 = performance.now();
   const loop = (now) => {
     raf = requestAnimationFrame(loop);
     if (now - last < 41) return; // ~24fps
@@ -82,8 +130,9 @@ void main(){
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
 
   size();
-  draw(20000 + 3000);
+  [0.8, 2.2, 3.6, 5].forEach((a) => spawn(4, a)); nextDrop = 4 + 1;
+  draw(4000);
   start();
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-  let rs; addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(() => { size(); draw(performance.now() - t0); }, 150); });
+  let rs; addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(() => { size(); draw(reduce ? 4000 : performance.now() - t0); }, 150); });
 })();
