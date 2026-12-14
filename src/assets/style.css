@@ -82,3 +82,6 @@ body.pond { --fg:#dcefe6; --muted:#9bb8ab; --bg:#04100b; --link:#9ee6c8; --line:
 body.pond main, body.pond .site-header { text-shadow:0 1px 10px rgba(0,8,4,.75); }
 #pond { position:fixed; inset:0; width:100%; height:100%; z-index:-1; background:#03100b; }
 body.pond .cover { box-shadow:0 0 0 1px rgba(180,230,210,.15), 0 8px 30px rgba(0,0,0,.45); }
+.event-cover { margin:1.25rem 0; max-width:min(100%,25rem); }
+.event-cover .cover-link { max-width:none; }
+.event-cover figcaption { margin-top:.5rem; color:var(--muted); font-size:.9rem; line-height:1.4; }

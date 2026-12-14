@@ -11,7 +11,12 @@ layout: base.njk
     </audio>
   </figure>
   {% endif %}
-  {% if cover %}<a class="cover-link" href="{{ cover }}"><img class="cover" src="{{ cover }}" alt="{{ coverAlt or '' }}"></a>{% endif %}
+  {% if cover %}
+  <figure class="event-cover">
+    <a class="cover-link" href="{{ cover }}"><img class="cover" src="{{ cover }}" alt="{{ coverAlt or '' }}"></a>
+    {% if coverCaption %}<figcaption>{{ coverCaption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
   <header>
     <h1>{{ title }}</h1>
   </header>

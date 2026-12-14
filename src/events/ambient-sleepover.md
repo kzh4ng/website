@@ -7,6 +7,7 @@ time: 7:30 PM until Sat 2026-12-19, 12:00 PM
 audio: /assets/audio/tim-hecker-im-transmitting-tonight.mp3
 cover: /assets/img/ambient-sleepover-drawing.jpg
 coverAlt: "Marker drawing of five people playing keyboards and synths on the floor together, under a blue sound-wave squiggle, an orange sun and a blue-and-yellow flower"
+coverCaption: "I can't remember who drew this, but they depicted me, Air, Viii and a few others jamming on the top floor of trē and iris' house on March 14 this year"
 audioTitle: Tim Hecker – I'm Transmitting Tonight
 ---
 Come gather by the 318 Christmas tree with your sleeping bag and a cuppa soup!

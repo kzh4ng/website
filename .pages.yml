@@ -68,6 +68,9 @@ content:
       - name: coverAlt
         label: Cover photo description (for screen readers)
         type: string
+      - name: coverCaption
+        label: Cover photo caption (optional, shown under the photo)
+        type: text
       - name: audio
         label: Audio shown at the top of the page (optional)
         type: file
