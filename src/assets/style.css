@@ -9,7 +9,7 @@ h1,h2,h3 { line-height:1.2; }
 h1 { margin:1.5rem 0 .75rem; } h2 { margin:2.5rem 0 .75rem; font-size:1.3rem; }
 a { color:var(--link); text-underline-offset:.18em; }
 a:focus-visible, iframe:focus-visible, main:focus-visible { outline:3px solid var(--link); outline-offset:4px; }
-.skip-link { position:absolute; inset-block-start:1rem; padding:.5rem; background:var(--bg); }
+.skip-link { position:absolute; inset-block-start:1rem; inset-inline-start:0; white-space:nowrap; padding:.5rem; background:var(--bg); }
 .skip-link:not(:focus) { clip-path:inset(50%); }
 .site-header { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:baseline; gap:.5rem 1.5rem;
   padding-bottom:1rem; border-bottom:1px solid var(--line); }
