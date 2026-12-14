@@ -12,7 +12,7 @@ layout: base.njk
   </figure>
   {% endif %}
   {% if cover %}
-  <figure class="event-cover">
+  <figure class="event-cover{% if coverFull %} full{% endif %}">
     <a class="cover-link" href="{{ cover }}"><img class="cover" src="{{ cover }}" alt="{{ coverAlt or '' }}"></a>
     {% if coverCaption %}<figcaption>{{ coverCaption }}</figcaption>{% endif %}
   </figure>

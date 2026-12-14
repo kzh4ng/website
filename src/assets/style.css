@@ -85,3 +85,4 @@ body.pond .cover { box-shadow:0 0 0 1px rgba(180,230,210,.15), 0 8px 30px rgba(0
 .event-cover { margin:1.25rem 0; max-width:min(100%,25rem); }
 .event-cover .cover-link { max-width:none; }
 .event-cover figcaption { margin-top:.5rem; color:var(--muted); font-size:.9rem; line-height:1.4; }
+.event-cover.full, .event .event-cover.full .cover-link, .event .event-cover.full .cover { max-width:100%; width:100%; }
