@@ -8,4 +8,8 @@ cover: /assets/img/ambient-sleepover-drawing.jpg
 coverAlt: "Marker drawing of five people playing keyboards and synths on the floor together, under a blue sound-wave squiggle, an orange sun and a blue-and-yellow flower"
 audioTitle: Tim Hecker – I'm Transmitting Tonight
 ---
-An overnight ambient sleepover: Friday evening at 7:30 PM through Saturday at noon.
+Music all night. Iris and Alice will be DJing, and I'll contribute some sounds. All are welcome to bring instruments or collaborate.
+
+There will be hotpot for everyone. If you plan to come, please text me.
+
+I have mattresses/futons for up to 6 people, but if you have one, please bring a sleeping pad and a blanket.
