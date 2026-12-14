@@ -13,4 +13,6 @@ Music all night. Iris and Alice will be DJing, and I'll contribute some sounds. 
 
 There will be hotpot for everyone. If you plan to come, please text me.
 
+Arriving late at night or early in the morning is welcome.
+
 I have mattresses/futons for up to 6 people, but if you have one, please bring a sleeping pad and a blanket.
