@@ -71,3 +71,6 @@ audio { display:block; width:100%; margin:.75rem 0; }
 .player .time { flex:none; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.9rem; }
 .event .cover { max-width:min(100%,25rem); }
 .cover-link { display:block; max-width:min(100%,25rem); }
+.event-audio { margin:0 0 1.25rem; }
+.event-audio figcaption { color:var(--muted); font-size:.9rem; margin-bottom:.25rem; }
+.event-audio audio { width:100%; }

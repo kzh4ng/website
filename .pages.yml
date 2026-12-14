@@ -68,6 +68,14 @@ content:
       - name: coverAlt
         label: Cover photo description (for screen readers)
         type: string
+      - name: audio
+        label: Audio shown at the top of the page (optional)
+        type: file
+        options:
+          media: audio
+      - name: audioTitle
+        label: Audio caption (e.g. Artist - Track)
+        type: string
       - name: draft
         label: Draft (hidden from the live site)
         type: boolean
