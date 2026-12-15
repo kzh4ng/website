@@ -13,7 +13,7 @@ audioTitle: Tim Hecker – I'm Transmitting Tonight
 ---
 Come gather by the 318 Christmas tree with your sleeping bag and a cuppa soup!
 
-Ambient music all night. Iris and Alice will be DJing, maybe swatchdj will make an appearance?? I'll contribute some sounds. All are welcome to bring instruments or collaborate to the sonic soup.
+Ambient music all night. Iris and Alice will be DJing, maybe swatchdj will make an appearance?? Lia will play a Vitas song? I'll contribute some sounds. All are welcome to bring instruments or collaborate to the sonic soup.
 
 There will be hotpot for dinner. If you plan to come, please text me so I can figure out how much cabbage to buy.
 
