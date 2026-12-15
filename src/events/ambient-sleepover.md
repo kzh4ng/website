@@ -1,6 +1,7 @@
 ---
 title: Ambient sleepover
 pond: true
+unlisted: true
 coverFull: true
 location: 318
 date: 2026-12-18

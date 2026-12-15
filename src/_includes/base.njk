@@ -8,6 +8,7 @@
     <meta property="og:title" content="{{ title or site.title }}">
     <meta property="og:description" content="{{ description or site.description }}">
     {% if image %}<meta property="og:image" content="{{ site.url }}{{ image }}">{% endif %}
+    {% if unlisted %}<meta name="robots" content="noindex">{% endif %}
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="stylesheet" href="/assets/style.css?v={{ build }}">
   </head>

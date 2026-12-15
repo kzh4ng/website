@@ -38,7 +38,8 @@ export default function (eleventyConfig) {
     api.getFilteredByGlob("src/posts/*.md").sort((a, b) => b.date - a.date));
   eleventyConfig.addCollection("tracks", (api) =>
     api.getFilteredByGlob("src/tracks/*.md").sort((a, b) => b.date - a.date));
-  eleventyConfig.addCollection("events", (api) => api.getFilteredByGlob("src/events/*.md"));
+  // `unlisted: true` events still get their own page, but are left out of every list.
+  eleventyConfig.addCollection("events", (api) => api.getFilteredByGlob("src/events/*.md").filter((e) => !e.data.unlisted));
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes" },
