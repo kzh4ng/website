@@ -15,6 +15,7 @@
     {% if pond %}<canvas id="pond" aria-hidden="true"></canvas>{% endif %}
     <canvas id="critter" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main">Skip to content</a>
+    {% if not noHeader %}
     <header class="site-header">
       <a class="site-title" href="/">Kevin Zhang</a>
       <nav aria-label="Main">
@@ -27,6 +28,7 @@
         </ul>
       </nav>
     </header>
+    {% endif %}
     <main id="main" tabindex="-1">
       {{ content | safe }}
     </main>

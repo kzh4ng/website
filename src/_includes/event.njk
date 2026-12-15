@@ -1,7 +1,9 @@
 ---
 layout: base.njk
+noHeader: true
 ---
 <article class="prose event">
+  <p class="back"><a href="/events/">← All events</a></p>
   {% if audio %}
   <figure class="event-audio">
     {% if audioTitle %}<figcaption>{{ audioTitle }}</figcaption>{% endif %}
