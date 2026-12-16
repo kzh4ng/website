@@ -33,6 +33,7 @@
     <main id="main" tabindex="-1">
       {{ content | safe }}
     </main>
+    {% if locked %}<script src="/assets/unlock.js?v={{ build }}" defer></script>{% endif %}
     {% if pond %}<script src="/assets/pond.js?v={{ build }}" defer></script>{% endif %}
     <script src="/assets/critter.js?v={{ build }}" defer></script>
     <script src="/assets/player.js?v={{ build }}" defer></script>

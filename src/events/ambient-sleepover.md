@@ -1,8 +1,7 @@
 ---
 title: Ambient sleepover
 date: 2026-12-18
-time: 7:30 PM until Sat 2026-12-19, 12:00 PM
-location: "318"
+locked: 1.hrICrzHOO4J7QZL3nF4R2g.6TebdP9YjOtqUouz.nascEQxwfb2twrY8j0OUPeYEQE_MJP1adGnUoI98hEiL7RVr1V1cefI39TlQUS_AVYpOOszp2Sa5fAeZNMP5q3wRwsrD_XDYEBLaZexx3aZ-U6bupzXLqjxAPmmjY6I
 cover: /assets/img/ambient-sleepover-drawing.jpg
 coverAlt: >-
   Marker drawing of five people playing keyboards and synths on the floor

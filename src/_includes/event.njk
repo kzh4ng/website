@@ -21,10 +21,24 @@ noHeader: true
   <header>
     <h1>{{ title }}</h1>
   </header>
+  {% if locked %}
+  <dl class="event-facts" data-locked="{{ locked }}">
+    <div><dt>When</dt><dd data-slot="when">🔒 private</dd></div>
+    <div><dt>Where</dt><dd data-slot="where">🔒 private</dd></div>
+    {% if host %}<div><dt>Host</dt><dd>{{ host }}</dd></div>{% endif %}
+  </dl>
+  <form class="unlock" autocomplete="off">
+    <label>The date and place are private. Password: <input type="password" name="pw" autocomplete="off" autocapitalize="none" required></label>
+    <button type="submit">Unlock</button>
+    <span class="unlock-msg" role="status"></span>
+  </form>
+  <noscript><p>Turn on JavaScript to unlock the date and place.</p></noscript>
+  {% else %}
   <dl class="event-facts">
     <div><dt>When</dt><dd><time datetime="{{ date | isoDate }}">{{ date | weekday }} {{ date | longDate }}</time>{% if time %}, {{ time }}{% endif %}</dd></div>
     {% if location %}<div><dt>Where</dt><dd>{% if mapUrl %}<a href="{{ mapUrl }}">{{ location }}</a>{% else %}{{ location }}{% endif %}</dd></div>{% endif %}
     {% if host %}<div><dt>Host</dt><dd>{{ host }}</dd></div>{% endif %}
   </dl>
+  {% endif %}
   {{ content | safe }}
 </article>

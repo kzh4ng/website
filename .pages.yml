@@ -97,6 +97,9 @@ content:
       - name: pond
         label: Moonlit pond background (animated amoebas)
         type: boolean
+      - name: locked
+        label: Locked details (encrypted date/place for a password-protected event; leave alone)
+        type: text
       - name: unlisted
         label: Unlisted (page works by link, but is not shown in the Events list or on the home page)
         type: boolean
