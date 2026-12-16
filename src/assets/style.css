@@ -116,7 +116,8 @@ button, input, select, textarea { font:inherit; }
 .post-image img, .post-cover { max-width:100%; height:auto; border-radius:.25rem; }
 .prose .post-image { margin:1.25rem 0; }
 
-/* Password-locked event details */
+/* Password-locked event page */
+.lockscreen h1 { margin-bottom:1rem; }
 .unlock { display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:.5rem; margin:.5rem 0 1rem; }
 .unlock[hidden] { display:none; }
 .unlock input { font:inherit; padding:.3rem .5rem; color:var(--fg); background:transparent; border:1px solid var(--line); border-radius:.25rem; }
