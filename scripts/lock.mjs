@@ -1,5 +1,5 @@
 // Password-protects a whole event page (casual gate, not strong security).
-// Usage: node scripts/lock.mjs <event-slug> "<password>"   e.g. node scripts/lock.mjs ambient-sleepover Tommy
+// Usage: node scripts/lock.mjs <event-slug> "<password>"
 // Re-run it after editing the event's content so the encrypted copy matches. The password is not case-sensitive.
 import { pbkdf2Sync, randomBytes, createCipheriv } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
