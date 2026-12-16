@@ -145,6 +145,12 @@ content:
       - name: soundcloudUrl
         label: SoundCloud link (optional, instead of an audio file)
         type: string
+      - name: listenUrl
+        label: Link to listen elsewhere (optional, e.g. STACKS)
+        type: string
+      - name: listenLabel
+        label: Link text (e.g. Listen on STACKS)
+        type: string
       - name: body
         label: More text (optional)
         type: rich-text

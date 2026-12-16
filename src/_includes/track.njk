@@ -18,6 +18,7 @@ layout: base.njk
     src="https://w.soundcloud.com/player/?url={{ soundcloudUrl | urlencode }}&amp;color=%23ff5500&amp;auto_play=false&amp;show_comments=true&amp;visual=true"></iframe>
   <p><a href="{{ soundcloudUrl }}">Listen on SoundCloud</a></p>
   {% endif %}
+  {% if listenUrl %}<p class="listen"><a href="{{ listenUrl }}">{{ listenLabel or "Listen" }} →</a></p>{% endif %}
   {% for para in description | paragraphs %}<p>{{ para }}</p>{% endfor %}
   {{ content | safe }}
 </article>
