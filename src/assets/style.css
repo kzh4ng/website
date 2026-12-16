@@ -112,3 +112,6 @@ body.pond .cover { box-shadow:0 0 0 1px rgba(180,230,210,.15), 0 8px 30px rgba(0
 .prose ul li::after { content:" \2022"; }
 
 button, input, select, textarea { font:inherit; }
+
+.post-image img, .post-cover { max-width:100%; height:auto; border-radius:.25rem; }
+.prose .post-image { margin:1.25rem 0; }

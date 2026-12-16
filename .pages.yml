@@ -30,12 +30,32 @@ content:
       - name: summary
         label: Summary (shown in lists)
         type: text
+      - name: cover
+        label: Top picture (optional, shown under the title)
+        type: image
+      - name: coverAlt
+        label: Top picture description (for screen readers)
+        type: string
       - name: draft
         label: Draft (hidden from the live site)
         type: boolean
       - name: body
         label: Body
         type: rich-text
+      - name: images
+        label: Pictures (shown after the text, in this order)
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Upload or choose a picture
+            type: image
+          - name: alt
+            label: Description (for screen readers)
+            type: string
+          - name: caption
+            label: Caption (optional)
+            type: string
 
   - name: events
     label: Events
