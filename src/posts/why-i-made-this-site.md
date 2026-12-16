@@ -16,5 +16,6 @@ Essentially, this site is meant to create more such occasions. I have been colle
 - cooking fried rice for 25 people in the woods
 - shooting group dance videos
 - practicing capoeira
+- making this website 
 
-I don't know how exactly these all fit together but I'd be delighted if we can find a collaboration.
+I don't know how exactly these all fit together but I'd be delighted if we can find a collaboration. I might write more about these in future posts. I could help you do these things, do them with you, or create an event around these things.
