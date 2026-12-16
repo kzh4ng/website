@@ -9,6 +9,7 @@ coverAlt: >-
   together, under a blue sound-wave squiggle, an orange sun and a
   blue-and-yellow flower
 coverFull: true
+pond: true
 coverCaption: >-
   I can't remember who drew this, but they depicted me, Air, Viii and a few
   others jamming on the top floor of trē and iris' house on March 14 this year
