@@ -34,7 +34,7 @@ content:
         label: Top picture (optional, shown under the title)
         type: image
       - name: coverAlt
-        label: Top picture description (for screen readers)
+        label: Top picture caption (shown under it, and read by screen readers)
         type: string
       - name: draft
         label: Draft (hidden from the live site)

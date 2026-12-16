@@ -7,7 +7,12 @@ layout: base.njk
     <h1>{{ title }}</h1>
     <p class="meta"><time datetime="{{ date | isoDate }}">{{ date | prettyDate }}</time></p>
   </header>
-  {% if cover %}<img class="cover post-cover" src="{{ cover }}" alt="{{ coverAlt or '' }}">{% endif %}
+  {% if cover %}
+  <figure class="post-image">
+    <img class="cover post-cover" src="{{ cover }}" alt="">
+    {% if coverAlt %}<figcaption>{{ coverAlt }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
   {{ content | safe }}
   {% for img in images %}
   <figure class="post-image">
