@@ -14,7 +14,6 @@
   </head>
   <body{% if pond %} class="pond"{% endif %}>
     {% if pond %}<canvas id="pond" aria-hidden="true"></canvas>{% endif %}
-    <canvas id="critter" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main">Skip to content</a>
     {% if not noHeader %}
     <header class="site-header">
@@ -35,7 +34,6 @@
     </main>
     {% if locked %}<script src="/assets/unlock.js?v={{ build }}" defer></script>{% endif %}
     {% if pond %}<script src="/assets/pond.js?v={{ build }}" defer></script>{% endif %}
-    <script src="/assets/critter.js?v={{ build }}" defer></script>
     <script src="/assets/player.js?v={{ build }}" defer></script>
     <script data-goatcounter="https://kzh4ng.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
