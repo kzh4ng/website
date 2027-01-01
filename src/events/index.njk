@@ -4,6 +4,11 @@ title: Events
 permalink: /events/
 ---
 <h1>Events</h1>
+<p class="subscribe">Get new events on your calendar:
+  <a href="webcal://kevin-zhang.com/events.ics">Apple or Outlook</a> ·
+  <a href="https://calendar.google.com/calendar/r?cid=webcal://kevin-zhang.com/events.ics">Google Calendar</a>
+  <br><span class="meta">Or add this address yourself: {{ site.url }}/events.ics</span>
+</p>
 <h2>Upcoming</h2>
 {% set up = collections.events | upcoming %}
 {% if up.length %}{% include "event-list.njk" %}{% else %}<p class="empty">Nothing scheduled right now.</p>{% endif %}
