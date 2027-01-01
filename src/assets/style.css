@@ -123,3 +123,8 @@ button, input, select, textarea { font:inherit; }
 .unlock input { font:inherit; padding:.3rem .5rem; color:var(--fg); background:transparent; border:1px solid var(--line); border-radius:.25rem; }
 .unlock button { font:inherit; padding:.3rem .8rem; color:var(--bg); background:var(--fg); border:0; border-radius:.25rem; cursor:pointer; }
 .unlock-msg { min-width:6rem; color:var(--muted); font-size:.9rem; }
+
+/* Story clips (see clips.js) */
+.prose .clip video { margin:0; max-height:80vh; object-fit:contain; border-radius:.25rem; }
+.clip-controls { display:flex; justify-content:flex-end; gap:.5rem; margin-top:.4rem; }
+.clip-controls button { font-size:.85rem; padding:.2rem .7rem; color:var(--fg); background:transparent; border:1px solid var(--line); border-radius:.25rem; cursor:pointer; }

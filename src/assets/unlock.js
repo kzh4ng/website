@@ -14,6 +14,7 @@
   const reveal = (d) => {
     vault.innerHTML = d.html; // our own content; authenticated by AES-GCM
     document.querySelector(".lockscreen").remove();
+    document.dispatchEvent(new Event("page:unlocked"));
     const s = document.createElement("script"); // start the audio player on the newly shown player
     s.src = "/assets/player.js?u=" + Date.now(); document.body.appendChild(s);
   };

@@ -19,4 +19,13 @@ Then:
 
 Playback: muted, looping, `playsinline`, plays when scrolled into view and pauses when out of view,
 loads lazily, and does not autoplay for readers who prefer reduced motion.
-This is not built yet; build it with the first video.
+This is handled by `src/assets/clips.js`. Add a clip to a page like this
+(`data-sound` only if sound was asked for; `aria-label` describes what is shown):
+
+```html
+<figure class="clip">
+  <video src="/assets/video/name.mp4" poster="/assets/video/name.jpg" preload="none"
+    controls muted loop playsinline data-sound aria-label="Description"></video>
+  <figcaption>Caption</figcaption>
+</figure>
+```
