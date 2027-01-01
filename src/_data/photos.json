@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "image": "/assets/img/window-reflection.jpg",
+      "alt": "Bare winter trees seen through a window at dusk, with a bright sunlit glare and pale reflections layered over the glass",
+      "caption": ""
+    },
+    {
+      "image": "/assets/img/foggy-window.jpg",
+      "alt": "Bare trees against a pale sky through a fogged window, with condensation streaks and a warm glow near the horizon",
+      "caption": ""
+    },
+    {
+      "image": "/assets/img/dark-room-window-square.jpg",
+      "alt": "A dark room at night: a window on the left glows pale blue-green with tree branches silhouetted, next to a pale vertical strip with a pink edge, a patterned panel on the wall, and soft light and shadow on the wall to the right",
+      "caption": ""
+    }
+  ]
+}

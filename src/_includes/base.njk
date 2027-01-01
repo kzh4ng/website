@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
+    <meta name="description" content="{{ description or site.description }}">
+    <meta property="og:title" content="{{ title or site.title }}">
+    <meta property="og:description" content="{{ description or site.description }}">
+    {% if image %}<meta property="og:image" content="{{ site.url }}{{ image }}">{% endif %}
+    {% if unlisted %}<meta name="robots" content="noindex">{% endif %}
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="stylesheet" href="/assets/style.css?v={{ build }}">
+  </head>
+  <body{% if pond %} class="pond"{% endif %}>
+    {% if pond %}<canvas id="pond" aria-hidden="true"></canvas>{% endif %}
+    <canvas id="critter" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {% if not noHeader %}
+    <header class="site-header">
+      <a class="site-title" href="/">Kevin Zhang</a>
+      <nav aria-label="Main">
+        <ul role="list">
+          <li><a href="/blog/"{% if page.url.startsWith('/blog/') %} aria-current="page"{% endif %}>Blog</a></li>
+          <li><a href="/events/"{% if page.url.startsWith('/events/') %} aria-current="page"{% endif %}>Events</a></li>
+          <li><a href="/photos/"{% if page.url.startsWith('/photos/') %} aria-current="page"{% endif %}>Photos</a></li>
+          <li><a href="/music/"{% if page.url.startsWith('/music/') %} aria-current="page"{% endif %}>Music</a></li>
+          <li><a href="/contact/"{% if page.url.startsWith('/contact/') %} aria-current="page"{% endif %}>Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    {% endif %}
+    <main id="main" tabindex="-1">
+      {{ content | safe }}
+    </main>
+    {% if locked %}<script src="/assets/unlock.js?v={{ build }}" defer></script>{% endif %}
+    {% if pond %}<script src="/assets/pond.js?v={{ build }}" defer></script>{% endif %}
+    <script src="/assets/critter.js?v={{ build }}" defer></script>
+    <script src="/assets/player.js?v={{ build }}" defer></script>
+    <script data-goatcounter="https://kzh4ng.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+  </body>
+</html>

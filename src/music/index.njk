@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: Music
+permalink: /music/
+---
+<h1>Music</h1>
+<p>I play piano, synthesizer and drone-y scapes as a part of <a href="https://stacks.carnegielibrary.org/artists/philophilm">philophilm</a>.</p>
+<p>I also produce assorted solo works mixing acoustic and digital techniques and instruments, in often improvised ways that can yield slow evolutions, and surprise!</p>
+{% if collections.tracks.length %}
+<ul class="tracks" role="list">
+  {% for t in collections.tracks %}
+  <li>
+    <div class="text">
+      <h2><a href="{{ t.url }}">{{ t.data.title }}</a></h2>
+      <p class="meta"><time datetime="{{ t.date | isoDate }}">{{ t.date | prettyDate }}</time>{% if t.data.length %} · {{ t.data.length }}{% endif %}</p>
+      {% if t.data.description %}<p>{{ t.data.description | firstSentence }}</p>{% endif %}
+    </div>
+    <img class="thumb" src="{{ t.data.cover or '/assets/img/track-default.svg' }}" alt="{{ t.data.coverAlt or '' }}" width="96" height="96" loading="lazy" decoding="async">
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No music yet.</p>
+{% endif %}

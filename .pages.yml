@@ -1,0 +1,182 @@
+# Pages CMS config (https://pagescms.org). Edit posts and events at app.pagescms.org.
+media:
+  - name: images
+    label: Images
+    input: src/assets/img
+    output: /assets/img
+    categories: [image]
+    rename: safe
+  - name: audio
+    label: Audio
+    input: src/assets/audio
+    output: /assets/audio
+    categories: [audio]
+    rename: safe
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/posts
+    filename: '{primary}.md'
+    exclude: [posts.json]
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: summary
+        label: Summary (shown in lists)
+        type: text
+      - name: cover
+        label: Top picture (optional, shown under the title)
+        type: image
+      - name: coverAlt
+        label: Top picture caption (shown under it, and read by screen readers)
+        type: string
+      - name: draft
+        label: Draft (hidden from the live site)
+        type: boolean
+      - name: body
+        label: Body
+        type: rich-text
+      - name: images
+        label: Pictures (shown after the text, in this order)
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Upload or choose a picture
+            type: image
+          - name: alt
+            label: Description (for screen readers)
+            type: string
+          - name: caption
+            label: Caption (optional)
+            type: string
+
+  - name: events
+    label: Events
+    type: collection
+    path: src/events
+    filename: '{primary}.md'
+    exclude: [events.json]
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: time
+        label: Time (e.g. 7:00 PM)
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: mapUrl
+        label: Map link (optional)
+        type: string
+      - name: host
+        label: Host
+        type: string
+      - name: cover
+        label: Cover photo
+        type: image
+      - name: coverAlt
+        label: Cover photo description (for screen readers)
+        type: string
+      - name: coverFull
+        label: Make the cover photo fill the page width
+        type: boolean
+      - name: coverCaption
+        label: Cover photo caption (optional, shown under the photo)
+        type: text
+      - name: pond
+        label: Moonlit pond background (animated amoebas)
+        type: boolean
+      - name: locked
+        label: Locked page (encrypted copy of the page for a password-protected event; leave alone, ask Claude to re-lock after edits)
+        type: text
+      - name: unlisted
+        label: Unlisted (page works by link, but is not shown in the Events list or on the home page)
+        type: boolean
+      - name: audio
+        label: Audio shown at the top of the page (optional)
+        type: file
+        options:
+          media: audio
+      - name: audioTitle
+        label: Audio caption (e.g. Artist - Track)
+        type: string
+      - name: draft
+        label: Draft (hidden from the live site)
+        type: boolean
+      - name: body
+        label: Details
+        type: rich-text
+
+  - name: photos
+    label: Photos
+    type: file
+    path: src/_data/photos.json
+    format: json
+    fields:
+      - name: items
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photo
+            type: image
+          - name: alt
+            label: Description (for screen readers)
+            type: string
+          - name: caption
+            label: Caption (optional)
+            type: string
+
+  - name: tracks
+    label: Music
+    type: collection
+    path: src/tracks
+    filename: '{primary}.md'
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: length
+        label: Length (e.g. 8m26s)
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: cover
+        label: Small picture (optional)
+        type: image
+      - name: coverAlt
+        label: Picture description (for screen readers)
+        type: string
+      - name: audio
+        label: Audio file
+        type: file
+        options:
+          media: audio
+      - name: soundcloudUrl
+        label: SoundCloud link (optional, instead of an audio file)
+        type: string
+      - name: listenUrl
+        label: Link to listen elsewhere (optional, e.g. STACKS)
+        type: string
+      - name: listenLabel
+        label: Link text (e.g. Listen on STACKS)
+        type: string
+      - name: body
+        label: More text (optional)
+        type: rich-text

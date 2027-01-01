@@ -1,0 +1,45 @@
+---
+layout: base.njk
+noHeader: true
+---
+<article class="prose event">
+  <p class="back"><a href="/events/">← All events</a></p>
+  {% if locked %}
+  <div class="lockscreen">
+    <h1>{{ title }}</h1>
+    <form class="unlock" autocomplete="off">
+      <label>This page is private. Password: <input type="password" name="pw" autocomplete="off" autocapitalize="none" required></label>
+      <button type="submit">Unlock</button>
+      <span class="unlock-msg" role="status"></span>
+    </form>
+    <noscript><p>Turn on JavaScript to unlock this page.</p></noscript>
+  </div>
+  <div id="vault" data-locked="{{ locked }}"></div>
+  {% else %}
+  <!--vault-->
+  {% if audio %}
+  <figure class="event-audio">
+    {% if audioTitle %}<figcaption>{{ audioTitle }}</figcaption>{% endif %}
+    <audio class="fade-player" controls preload="none" src="{{ audio }}">
+      Your browser doesn't support audio playback. <a href="{{ audio }}">Download the track</a>.
+    </audio>
+  </figure>
+  {% endif %}
+  {% if cover %}
+  <figure class="event-cover{% if coverFull %} full{% endif %}">
+    <a class="cover-link" href="{{ cover }}"><img class="cover" src="{{ cover }}" alt="{{ coverAlt or '' }}"></a>
+    {% if coverCaption %}<figcaption>{{ coverCaption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+  <header>
+    <h1>{{ title }}</h1>
+  </header>
+  <dl class="event-facts">
+    <div><dt>When</dt><dd><time datetime="{{ date | isoDate }}">{{ date | weekday }} {{ date | longDate }}</time>{% if time %}, {{ time }}{% endif %}</dd></div>
+    {% if location %}<div><dt>Where</dt><dd>{% if mapUrl %}<a href="{{ mapUrl }}">{{ location }}</a>{% else %}{{ location }}{% endif %}</dd></div>{% endif %}
+    {% if host %}<div><dt>Host</dt><dd>{{ host }}</dd></div>{% endif %}
+  </dl>
+  {{ content | safe }}
+  <!--/vault-->
+  {% endif %}
+</article>

@@ -1,0 +1,29 @@
+---
+layout: base.njk
+---
+<section class="about">
+  <img class="portrait" src="/assets/img/me.webp" alt="Portrait of Kevin Zhang">
+  <p>Hello! This is where I share my music, writing and events.</p>
+</section>
+
+<section aria-labelledby="events-h">
+  <h2 id="events-h">Upcoming events</h2>
+  {% set up = collections.events | upcoming %}
+  {% if up.length %}
+    {% include "event-list.njk" %}
+    <p><a href="/events/">All events →</a></p>
+  {% else %}
+    <p class="empty">Nothing scheduled right now. <a href="/events/">Past events</a></p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="posts-h">
+  <h2 id="posts-h">Latest posts</h2>
+  {% set list = collections.posts | limit(5) %}
+  {% if list.length %}
+    {% include "post-list.njk" %}
+    <p><a href="/blog/">All posts →</a></p>
+  {% else %}
+    <p class="empty">No posts yet.</p>
+  {% endif %}
+</section>

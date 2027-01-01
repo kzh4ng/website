@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: Photos
+permalink: /photos/
+---
+<h1>Photos</h1>
+{% if photos.items.length %}
+<ul class="gallery" role="list">
+  {% for p in photos.items %}
+  <li>
+    <a href="{{ p.image }}">
+      <img src="{{ p.image }}" alt="{{ p.alt or p.caption or '' }}" loading="lazy" decoding="async">
+    </a>
+    {% if p.caption %}<p class="caption">{{ p.caption }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No photos yet.</p>
+{% endif %}
