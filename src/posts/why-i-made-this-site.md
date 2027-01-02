@@ -8,6 +8,6 @@ draft: false
 ---
 For a long time I've dreamt about frying my own fries. I'm writing this way to be dramatic, but it was a long time - a few months where I kept a whole brisket's worth of fat trimmings crowding the bottom half of my freezer in a gallon bag. I didn't know what I would use these trimmings for, but the occasion arose when my friend launched the first bbq of the summer, grilling burgs and dogs. It was then that I knew I had to render all the solid trimmings into a grease pool, for making a few batches of french fries. 
 
-Essentially, this site is meant to create more such occasions. I have been collecting skills, objects, and interests for decades, waiting to be put to use in ways that can benefit others. I hope that I can find the media and afterthought to put artifacts of my work on this site, so that you may receive thought stirrings and find a good idea in the often murky mental soup that is the 2020s internet-laden experience. Share with me this good idea if you think I can help - I'd be delighted if we can find a collaboration.
+This site is meant to create more such merry occasions. I have been collecting skills and objects, waiting to be put to use in ways that can inspire or nourish. The artifacts and writings on this site are meant to be an open reflection on my experience and offer direction for future plans. If you have any thoughts or questions please share them with me. I'd be delighted to be your pen pal.
 
-I hope through this site we can cultivate more friends, and internet friends. [https://xkcd.com/3338/](https://xkcd.com/3338/)
+[https://xkcd.com/3338/](https://xkcd.com/3338/)
